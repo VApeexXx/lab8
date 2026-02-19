@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №8</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            line-height: 1.5;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .user-info {
+            font-weight: bold;
+        }
+        .user-details {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Лабораторная работа №8. Массивы и объекты в JavaScript</h1>
+
+    <h2>Демонстрация работы с массивами и объектами</h2>
+    <p>Откройте консоль браузера (F12), чтобы увидеть результаты работы с массивом чисел.</p>
+
+    <h3>Список пользователей</h3>
+    <ul id="userList"></ul>
+
+    <h3>Добавить нового пользователя</h3>
+    <div>
+        <label for="name">Имя:</label>
+        <input type="text" id="name" placeholder="Введите имя"><br><br>
+        <label for="age">Возраст:</label>
+        <input type="number" id="age" placeholder="Введите возраст"><br><br>
+        <label for="city">Город:</label>
+        <input type="text" id="city" placeholder="Введите город"><br><br>
+        <button id="addUserBtn">Добавить пользователя</button>
+    </div>
+
+    <script>
+        let numbers = [10, 20, 30, 40, 50];
+        console.log("1. Исходный массив чисел:", numbers);
+
+        numbers.push(60);
+        console.log("2. Массив после добавления числа 60:", numbers);
+
+        console.log("3. Перебор массива (каждый элемент отдельно):");
+        numbers.forEach(function(num, index) {
+            console.log(`   Элемент ${index}: ${num}`);
+        });
+        
+        console.log("   Перебор с помощью for:");
+        for (let i = 0; i < numbers.length; i++) {
+            console.log(`   numbers[${i}] = ${numbers[i]}`);
+        }
+
+        let singleUser = {
+            name: "Анна",
+            age: 22,
+            city: "Казань"
+        };
+        console.log("4. Пример объекта пользователь:", singleUser);
+
+        let users = [
+            { name: "Иван", age: 25, city: "Москва" },
+            { name: "Мария", age: 30, city: "Санкт-Петербург" },
+            { name: "Петр", age: 28, city: "Новосибирск" }
+        ];
+        console.log("5. Массив пользователей:", users);
+
+        const userListElement = document.getElementById('userList');
+
+        function renderUserList() {
+            userListElement.innerHTML = '';
+
+            users.forEach(function(user) {
+                const li = document.createElement('li');
+                
+                li.innerHTML = `
+                    <span class="user-info">${user.name}</span>, 
+                    <span class="user-details">возраст: ${user.age}, город: ${user.city}</span>
+                `;
+                
+                userListElement.appendChild(li);
+            });
+        }
+
+        renderUserList();
+
+        document.getElementById('addUserBtn').addEventListener('click', function() {
+            const nameInput = document.getElementById('name');
+            const ageInput = document.getElementById('age');
+            const cityInput = document.getElementById('city');
+
+            const name = nameInput.value.trim();
+            const age = ageInput.value.trim();
+            const city = cityInput.value.trim();
+
+            if (name === '' || age === '' || city === '') {
+                alert('Пожалуйста, заполните все поля!');
+                return;
+            }
+
+            const newUser = {
+                name: name,
+                age: Number(age),
+                city: city
+            };
+
+            users.push(newUser);
+            console.log('Новый пользователь добавлен:', newUser);
+            console.log('Обновлённый массив users:', users);
+
+            renderUserList();
+
+            nameInput.value = '';
+            ageInput.value = '';
+            cityInput.value = '';
+        });
+
+        console.log("Скрипт полностью загружен. Массив чисел и пользователей готов.");
+    </script>
+</body>
+</html>
